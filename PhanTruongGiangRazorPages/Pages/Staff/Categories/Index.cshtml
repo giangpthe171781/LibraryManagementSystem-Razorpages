@@ -1,0 +1,164 @@
+﻿@page
+@model StudentNameRazorPages.Pages.Staff.Categories.IndexModel
+@{
+    ViewData["Title"] = "Manage Categories";
+}
+
+<h1>Manage News Categories</h1>
+
+@if (!string.IsNullOrEmpty(Model.StatusMessage))
+{
+    <div class="alert alert-info alert-dismissible fade show" role="alert">
+        @Model.StatusMessage
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <form method="post" asp-page-handler="Search" class="d-flex">
+        <input type="text" class="form-control me-2" placeholder="Search by category name or description" asp-for="SearchTerm" />
+        <button type="submit" class="btn btn-outline-primary">Search</button>
+    </form>
+    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createCategoryModal">
+        Create New Category
+    </button>
+</div>
+
+<table class="table table-striped table-hover">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Description</th>
+            <th>Parent Category</th>
+            <th>Active</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Categories)
+        {
+            <tr>
+                <td>@item.CategoryID</td>
+                <td>@item.CategoryName</td>
+                <td>@item.CategoryDesciption</td>
+                <td>@(item.ParentCategory?.CategoryName ?? "N/A")</td>
+                <td>@(item.IsActive == true ? "Yes" : "No")</td>
+                <td>
+                    <button type="button" class="btn btn-warning btn-sm" data-bs-toggle="modal" data-bs-target="#editCategoryModal"
+                            data-id="@item.CategoryID" data-name="@item.CategoryName" data-description="@item.CategoryDesciption"
+                            data-parentid="@item.ParentCategoryID" data-isactive="@(item.IsActive == true ? "true" : "false")">
+                        Edit
+                    </button>
+                    <form method="post" asp-page-handler="Delete" asp-route-id="@item.CategoryID" class="d-inline">
+                        <button type="submit" class="btn btn-danger btn-sm"
+                                onclick="return confirm('Are you sure you want to delete this category? This action cannot be undone if there are associated news articles.')">
+                            Delete
+                        </button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<!-- Create Category Modal -->
+<div class="modal fade" id="createCategoryModal" tabindex="-1" aria-labelledby="createCategoryModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form method="post" asp-page-handler="Create">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="createCategoryModalLabel">Create New Category</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group mb-3">
+                        <label for="Category_CategoryName">Category Name</label>
+                        <input type="text" class="form-control" id="Category_CategoryName" asp-for="Category.CategoryName" required />
+                    </div>
+                    <div class="form-group mb-3">
+                        <label for="Category_CategoryDesciption">Description</label>
+                        <input type="text" class="form-control" id="Category_CategoryDesciption" asp-for="Category.CategoryDesciption" required />
+                    </div>
+                    <div class="form-group mb-3">
+                        <label for="Category_ParentCategoryID">Parent Category (Optional)</label>
+                        <select class="form-control" id="Category_ParentCategoryID" asp-for="Category.ParentCategoryID">
+                            <option value="">-- Select Parent Category --</option>
+                            @foreach (var cat in Model.Categories)
+                            {
+                                <option value="@cat.CategoryID">@cat.CategoryName</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="form-check mb-3">
+                        <input type="checkbox" class="form-check-input" id="Category_IsActive" asp-for="Category.IsActive" value="true" checked />
+                        <label class="form-check-label" for="Category_IsActive">Is Active</label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary">Create</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Edit Category Modal -->
+<div class="modal fade" id="editCategoryModal" tabindex="-1" aria-labelledby="editCategoryModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form method="post" asp-page-handler="Edit">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="editCategoryModalLabel">Edit Category</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="editCategoryId" asp-for="Category.CategoryID" />
+                    <div class="form-group mb-3">
+                        <label for="editCategoryName">Category Name</label>
+                        <input type="text" class="form-control" id="editCategoryName" asp-for="Category.CategoryName" required />
+                    </div>
+                    <div class="form-group mb-3">
+                        <label for="editCategoryDesciption">Description</label>
+                        <input type="text" class="form-control" id="editCategoryDesciption" asp-for="Category.CategoryDesciption" required />
+                    </div>
+                    <div class="form-group mb-3">
+                        <label for="editParentCategoryID">Parent Category (Optional)</label>
+                        <select class="form-control" id="editParentCategoryID" asp-for="Category.ParentCategoryID">
+                            <option value="">-- Select Parent Category --</option>
+                            @foreach (var cat in Model.Categories)
+                            {
+                                <option value="@cat.CategoryID">@cat.CategoryName</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="form-check mb-3">
+                        <input type="checkbox" class="form-check-input" id="editIsActive" asp-for="Category.IsActive" value="true" />
+                        <label class="form-check-label" for="editIsActive">Is Active</label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $('#editCategoryModal').on('show.bs.modal', function (event) {
+            var button = $(event.relatedTarget);
+            var modal = $(this);
+            modal.find('#editCategoryId').val(button.data('id'));
+            modal.find('#editCategoryName').val(button.data('name'));
+            modal.find('#editCategoryDesciption').val(button.data('description'));
+            modal.find('#editParentCategoryID').val(button.data('parentid'));
+            modal.find('#editIsActive').prop('checked', button.data('isactive') === 'true');
+        });
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/7.0.5/signalr.min.js"></script>
+    <script src="~/js/categoryHub.js"></script>
+}

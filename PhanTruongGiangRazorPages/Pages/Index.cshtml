@@ -1,0 +1,66 @@
+﻿@page 
+@model StudentNameRazorPages.Pages.IndexModel
+@{
+    ViewData["Title"] = "Home Page - Public News";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome to FUNewsManagementSystem</h1>
+    <p>Your source for the latest university news.</p>
+</div>
+
+<hr />
+
+<div class="row">
+    @if (Model.NewsArticles == null || !Model.NewsArticles.Any())
+    {
+        <div class="col-12">
+            <p class="text-center">No active news articles available at the moment.</p>
+        </div>
+    }
+    else
+    {
+        @foreach (var item in Model.NewsArticles)
+        {
+            <div class="col-md-6 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title text-primary">@item.NewsTitle</h5>
+                        <h6 class="card-subtitle mb-2 text-muted">@item.Headline</h6>
+                        <p class="card-text">
+                            @if (!string.IsNullOrEmpty(item.NewsContent) && item.NewsContent.Length > 200)
+                            {
+                                @(item.NewsContent.Substring(0, 200) + "...")
+                            }
+                            else
+                            {
+                                @item.NewsContent
+                            }
+                        </p>
+                        <p class="card-text">
+                            <small class="text-muted">
+                                Created: @item.CreatedDate?.ToString("dd/MM/yyyy HH:mm") by @item.CreatedBy?.AccountName
+                                @if (item.Category != null)
+                                {
+                                    <span> | Category: @item.Category.CategoryName</span>
+                                }
+                            </small>
+                        </p>
+                        <a asp-page="/News/Details" asp-route-id="@item.NewsArticleID" class="btn btn-outline-primary btn-sm">Read More</a>
+                    </div>
+                    <div class="card-footer bg-transparent border-top-0">
+                        @if (item.NewsTags != null && item.NewsTags.Any())
+                        {
+                            <div class="tags">
+                                @foreach (var newsTag in item.NewsTags)
+                                {
+                                    <span class="badge bg-info text-dark me-1">@newsTag.Tag?.TagName</span>
+                                }
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    }
+</div>

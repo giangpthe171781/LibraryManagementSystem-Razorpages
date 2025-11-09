@@ -1,0 +1,189 @@
+﻿@page
+@model StudentNameRazorPages.Pages.Admin.Accounts.IndexModel
+@{
+    ViewData["Title"] = "Manage Accounts";
+}
+
+<h1>Manage System Accounts</h1>
+
+@if (!string.IsNullOrEmpty(Model.StatusMessage))
+{
+    <div class="alert alert-info alert-dismissible fade show" role="alert">
+        @Model.StatusMessage
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <form method="post" asp-page-handler="Search" class="d-flex">
+        <input type="text" class="form-control me-2" placeholder="Search by name or email" asp-for="SearchTerm" />
+        <button type="submit" class="btn btn-outline-primary">Search</button>
+    </form>
+    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createAccountModal">
+        Create New Account
+    </button>
+</div>
+
+<table class="table table-striped table-hover">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.SystemAccount)
+        {
+            <tr>
+                <td>@item.AccountID</td>
+                <td>@item.AccountName</td>
+                <td>@item.AccountEmail</td>
+                <td>
+                    @{
+                        string roleName = "Unknown";
+                        if (item.AccountRole == (int?)Model.ViewData["AdminRole"]) { roleName = "Admin"; }
+                        else if (item.AccountRole == (int?)Model.ViewData["StaffRole"]) { roleName = "Staff"; }
+                        else if (item.AccountRole == (int?)Model.ViewData["LecturerRole"]) { roleName = "Lecturer"; }
+                    }
+                    @roleName
+                </td>
+                <td>
+                    <button type="button" class="btn btn-warning btn-sm" data-bs-toggle="modal" data-bs-target="#editAccountModal"
+                            data-id="@item.AccountID" data-name="@item.AccountName" data-email="@item.AccountEmail" data-role="@item.AccountRole">
+                        Edit
+                    </button>
+                    <button type="button" class="btn btn-danger btn-sm" onclick="confirmDeleteAccount('@item.AccountID')">
+                        Delete
+                    </button>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<!-- Create Modal -->
+<div class="modal fade" id="createAccountModal" tabindex="-1" aria-labelledby="createAccountModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form method="post" asp-page-handler="Create">
+    <div class="modal-header">
+        <h5 class="modal-title">Create New Account</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+    </div>
+    <div class="modal-body">
+        <div asp-validation-summary="All" class="text-danger"></div>
+
+        <div class="form-group mb-3">
+            <label>Account Name</label>
+            <input type="text" class="form-control" asp-for="CreateAccount.AccountName" required />
+            <span asp-validation-for="CreateAccount.AccountName" class="text-danger"></span>
+        </div>
+
+        <div class="form-group mb-3">
+            <label>Email</label>
+            <input type="email" class="form-control" asp-for="CreateAccount.AccountEmail" required />
+            <span asp-validation-for="CreateAccount.AccountEmail" class="text-danger"></span>
+        </div>
+
+        <div class="form-group mb-3">
+            <label>Password</label>
+            <input type="password" class="form-control" asp-for="CreateAccount.AccountPassword" required />
+            <span asp-validation-for="CreateAccount.AccountPassword" class="text-danger"></span>
+        </div>
+
+        <div class="form-group mb-3">
+            <label>Role</label>
+            <select class="form-control" asp-for="CreateAccount.AccountRole" required>
+                <option value="">-- Select Role --</option>
+                <option value="@Model.ViewData["AdminRole"]">Admin</option>
+                <option value="@Model.ViewData["StaffRole"]">Staff</option>
+                <option value="@Model.ViewData["LecturerRole"]">Lecturer</option>
+            </select>
+            <span asp-validation-for="CreateAccount.AccountRole" class="text-danger"></span>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button class="btn btn-primary" type="submit">Create</button>
+    </div>
+</form>
+
+        </div>
+    </div>
+</div>
+
+<!-- Edit Modal -->
+<div class="modal fade" id="editAccountModal" tabindex="-1" aria-labelledby="editAccountModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form method="post" asp-page-handler="Edit">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="editAccountModalLabel">Edit Account</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="editAccountId" asp-for="EditAccount.AccountID" />
+                    <div class="form-group mb-3">
+                        <label>Name</label>
+                        <input type="text" id="editAccountName" class="form-control" asp-for="EditAccount.AccountName" required />
+                    </div>
+                    <div class="form-group mb-3">
+                        <label>Email</label>
+                        <input type="email" id="editAccountEmail" class="form-control" asp-for="EditAccount.AccountEmail" required />
+                    </div>
+                    <div class="form-group mb-3">
+                        <label>Password (leave blank to keep current)</label>
+                        <input type="password" id="editAccountPassword" class="form-control" asp-for="EditAccount.AccountPassword" />
+                    </div>
+                    <div class="form-group mb-3">
+                        <label>Role</label>
+                        <select id="editAccountRole" class="form-control" asp-for="EditAccount.AccountRole" required>
+                            <option value="">-- Select Role --</option>
+                            <option value="@Model.ViewData["StaffRole"]">Staff</option>
+                            <option value="@Model.ViewData["LecturerRole"]">Lecturer</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button class="btn btn-primary" type="submit">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $('#editAccountModal').on('show.bs.modal', function (event) {
+            const button = $(event.relatedTarget);
+            $('#editAccountId').val(button.data('id'));
+            $('#editAccountName').val(button.data('name'));
+            $('#editAccountEmail').val(button.data('email'));
+            $('#editAccountRole').val(button.data('role'));
+            $('#editAccountPassword').val('');
+        });
+
+        function confirmDeleteAccount(id) {
+            if (confirm("Are you sure you want to delete this account?")) {
+                $.ajax({
+                    url: '?handler=Delete&id=' + id,
+                    type: 'POST',
+                    headers: {
+                        RequestVerificationToken: $('input[name="__RequestVerificationToken"]').val()
+                    },
+                    success: function () { location.reload(); },
+                    error: function (xhr) {
+                        alert("Error: " + xhr.responseText);
+                    }
+                });
+            }
+        }
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/7.0.5/signalr.min.js"></script>
+    <script src="~/js/accountHub.js"></script>
+
+}

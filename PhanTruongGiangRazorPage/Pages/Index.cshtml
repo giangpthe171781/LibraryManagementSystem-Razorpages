@@ -1,0 +1,69 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome to FU News Management System</h1>
+    <p>Stay updated with the latest news and announcements.</p>
+</div>
+
+<div class="row mb-3">
+    <div class="col-md-6">
+        <form method="get">
+            <div class="input-group">
+                <input type="text" name="searchTerm" value="@Model.SearchTerm" class="form-control" placeholder="Search news articles..." />
+                <button class="btn btn-outline-secondary" type="submit">Search</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="row">
+    @foreach (var article in Model.NewsArticles)
+    {
+        <div class="col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">@article.NewsTitle</h5>
+                    <h6 class="card-subtitle mb-2 text-muted">@article.Headline</h6>
+                    <p class="card-text">
+                        @if (!string.IsNullOrEmpty(article.NewsContent) && article.NewsContent.Length > 200)
+                        {
+                            @(article.NewsContent.Substring(0, 200))
+                            ...
+                            }
+                        else
+                        {
+                            @article.NewsContent
+                        }
+                    </p>
+                    <div class="card-footer bg-transparent">
+                        <small class="text-muted">
+                            <strong>Category:</strong> @article.Category?.CategoryName<br>
+                            <strong>Published:</strong> @article.CreatedDate?.ToString("MMM dd, yyyy")<br>
+                            <strong>Author:</strong> @article.CreatedBy?.AccountName
+                        </small>
+                        @if (article.NewsTags.Any())
+                        {
+                            <div class="mt-2">
+                                @foreach (var newsTag in article.NewsTags)
+                                {
+                                    <span class="badge bg-secondary me-1">@newsTag.Tag.TagName</span>
+                                }
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@if (!Model.NewsArticles.Any())
+{
+    <div class="text-center">
+        <p class="text-muted">No news articles found.</p>
+    </div>
+}

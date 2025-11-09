@@ -1,0 +1,300 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\ACER\\Desktop\\PRN222\\Ass02\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{6E1C6B56-BC60-4DAA-85F0-0FD83B38178E}|PhanTruongGiangRazorPages\\PhanTruongGiangRazorPages.csproj|c:\\users\\acer\\desktop\\prn222\\ass02\\phantruonggiangrazorpages\\pages\\staff\\newsarticles\\index.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6E1C6B56-BC60-4DAA-85F0-0FD83B38178E}|PhanTruongGiangRazorPages\\PhanTruongGiangRazorPages.csproj|solutionrelative:phantruonggiangrazorpages\\pages\\staff\\newsarticles\\index.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{553D1984-5A60-47FB-ABFB-14EC7AFC4B35}|Service\\Service.csproj|c:\\users\\acer\\desktop\\prn222\\ass02\\service\\interfaces\\inewsarticleservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{553D1984-5A60-47FB-ABFB-14EC7AFC4B35}|Service\\Service.csproj|solutionrelative:service\\interfaces\\inewsarticleservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBDF96CA-50F4-462D-9AF6-BA874FB2A1BC}|BusinessObjects\\BusinessObjects.csproj|c:\\users\\acer\\desktop\\prn222\\ass02\\businessobjects\\models\\newsarticle.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BBDF96CA-50F4-462D-9AF6-BA874FB2A1BC}|BusinessObjects\\BusinessObjects.csproj|solutionrelative:businessobjects\\models\\newsarticle.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6E1C6B56-BC60-4DAA-85F0-0FD83B38178E}|PhanTruongGiangRazorPages\\PhanTruongGiangRazorPages.csproj|c:\\users\\acer\\desktop\\prn222\\ass02\\phantruonggiangrazorpages\\pages\\staff\\categories\\index.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6E1C6B56-BC60-4DAA-85F0-0FD83B38178E}|PhanTruongGiangRazorPages\\PhanTruongGiangRazorPages.csproj|solutionrelative:phantruonggiangrazorpages\\pages\\staff\\categories\\index.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6E1C6B56-BC60-4DAA-85F0-0FD83B38178E}|PhanTruongGiangRazorPages\\PhanTruongGiangRazorPages.csproj|c:\\users\\acer\\desktop\\prn222\\ass02\\phantruonggiangrazorpages\\pages\\admin\\accounts\\index.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6E1C6B56-BC60-4DAA-85F0-0FD83B38178E}|PhanTruongGiangRazorPages\\PhanTruongGiangRazorPages.csproj|solutionrelative:phantruonggiangrazorpages\\pages\\admin\\accounts\\index.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6E1C6B56-BC60-4DAA-85F0-0FD83B38178E}|PhanTruongGiangRazorPages\\PhanTruongGiangRazorPages.csproj|c:\\users\\acer\\desktop\\prn222\\ass02\\phantruonggiangrazorpages\\hubs\\newshub.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6E1C6B56-BC60-4DAA-85F0-0FD83B38178E}|PhanTruongGiangRazorPages\\PhanTruongGiangRazorPages.csproj|solutionrelative:phantruonggiangrazorpages\\hubs\\newshub.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6E1C6B56-BC60-4DAA-85F0-0FD83B38178E}|PhanTruongGiangRazorPages\\PhanTruongGiangRazorPages.csproj|c:\\users\\acer\\desktop\\prn222\\ass02\\phantruonggiangrazorpages\\pages\\staff\\newsarticles\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{6E1C6B56-BC60-4DAA-85F0-0FD83B38178E}|PhanTruongGiangRazorPages\\PhanTruongGiangRazorPages.csproj|solutionrelative:phantruonggiangrazorpages\\pages\\staff\\newsarticles\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{553D1984-5A60-47FB-ABFB-14EC7AFC4B35}|Service\\Service.csproj|c:\\users\\acer\\desktop\\prn222\\ass02\\service\\implementations\\newsarticleservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{553D1984-5A60-47FB-ABFB-14EC7AFC4B35}|Service\\Service.csproj|solutionrelative:service\\implementations\\newsarticleservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DC935215-BDEF-4ACC-9521-1091202E3BF1}|Repository\\Repository.csproj|c:\\users\\acer\\desktop\\prn222\\ass02\\repository\\interfaces\\icategoryrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DC935215-BDEF-4ACC-9521-1091202E3BF1}|Repository\\Repository.csproj|solutionrelative:repository\\interfaces\\icategoryrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{553D1984-5A60-47FB-ABFB-14EC7AFC4B35}|Service\\Service.csproj|c:\\users\\acer\\desktop\\prn222\\ass02\\service\\implementations\\categoryservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{553D1984-5A60-47FB-ABFB-14EC7AFC4B35}|Service\\Service.csproj|solutionrelative:service\\implementations\\categoryservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{553D1984-5A60-47FB-ABFB-14EC7AFC4B35}|Service\\Service.csproj|c:\\users\\acer\\desktop\\prn222\\ass02\\service\\interfaces\\icategoryservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{553D1984-5A60-47FB-ABFB-14EC7AFC4B35}|Service\\Service.csproj|solutionrelative:service\\interfaces\\icategoryservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6E1C6B56-BC60-4DAA-85F0-0FD83B38178E}|PhanTruongGiangRazorPages\\PhanTruongGiangRazorPages.csproj|c:\\users\\acer\\desktop\\prn222\\ass02\\phantruonggiangrazorpages\\pages\\staff\\categories\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{6E1C6B56-BC60-4DAA-85F0-0FD83B38178E}|PhanTruongGiangRazorPages\\PhanTruongGiangRazorPages.csproj|solutionrelative:phantruonggiangrazorpages\\pages\\staff\\categories\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6E1C6B56-BC60-4DAA-85F0-0FD83B38178E}|PhanTruongGiangRazorPages\\PhanTruongGiangRazorPages.csproj|c:\\users\\acer\\desktop\\prn222\\ass02\\phantruonggiangrazorpages\\pages\\admin\\accounts\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{6E1C6B56-BC60-4DAA-85F0-0FD83B38178E}|PhanTruongGiangRazorPages\\PhanTruongGiangRazorPages.csproj|solutionrelative:phantruonggiangrazorpages\\pages\\admin\\accounts\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBDF96CA-50F4-462D-9AF6-BA874FB2A1BC}|BusinessObjects\\BusinessObjects.csproj|c:\\users\\acer\\desktop\\prn222\\ass02\\businessobjects\\models\\category.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BBDF96CA-50F4-462D-9AF6-BA874FB2A1BC}|BusinessObjects\\BusinessObjects.csproj|solutionrelative:businessobjects\\models\\category.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6E1C6B56-BC60-4DAA-85F0-0FD83B38178E}|PhanTruongGiangRazorPages\\PhanTruongGiangRazorPages.csproj|c:\\users\\acer\\desktop\\prn222\\ass02\\phantruonggiangrazorpages\\wwwroot\\js\\accounthub.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{6E1C6B56-BC60-4DAA-85F0-0FD83B38178E}|PhanTruongGiangRazorPages\\PhanTruongGiangRazorPages.csproj|solutionrelative:phantruonggiangrazorpages\\wwwroot\\js\\accounthub.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6E1C6B56-BC60-4DAA-85F0-0FD83B38178E}|PhanTruongGiangRazorPages\\PhanTruongGiangRazorPages.csproj|c:\\users\\acer\\desktop\\prn222\\ass02\\phantruonggiangrazorpages\\wwwroot\\js\\categoryhub.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{6E1C6B56-BC60-4DAA-85F0-0FD83B38178E}|PhanTruongGiangRazorPages\\PhanTruongGiangRazorPages.csproj|solutionrelative:phantruonggiangrazorpages\\wwwroot\\js\\categoryhub.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6E1C6B56-BC60-4DAA-85F0-0FD83B38178E}|PhanTruongGiangRazorPages\\PhanTruongGiangRazorPages.csproj|c:\\users\\acer\\desktop\\prn222\\ass02\\phantruonggiangrazorpages\\wwwroot\\js\\newshub.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{6E1C6B56-BC60-4DAA-85F0-0FD83B38178E}|PhanTruongGiangRazorPages\\PhanTruongGiangRazorPages.csproj|solutionrelative:phantruonggiangrazorpages\\wwwroot\\js\\newshub.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 5,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "INewsArticleService.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\PRN222\\Ass02\\Service\\Interfaces\\INewsArticleService.cs",
+              "RelativeDocumentMoniker": "Service\\Interfaces\\INewsArticleService.cs",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\PRN222\\Ass02\\Service\\Interfaces\\INewsArticleService.cs",
+              "RelativeToolTip": "Service\\Interfaces\\INewsArticleService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAABVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-05T09:42:25.127Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "NewsArticle.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\PRN222\\Ass02\\BusinessObjects\\Models\\NewsArticle.cs",
+              "RelativeDocumentMoniker": "BusinessObjects\\Models\\NewsArticle.cs",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\PRN222\\Ass02\\BusinessObjects\\Models\\NewsArticle.cs",
+              "RelativeToolTip": "BusinessObjects\\Models\\NewsArticle.cs",
+              "ViewState": "AgIAABIAAAAAAAAAAAAAwCgAAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-05T09:34:39.749Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "NewsArticleService.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\PRN222\\Ass02\\Service\\Implementations\\NewsArticleService.cs",
+              "RelativeDocumentMoniker": "Service\\Implementations\\NewsArticleService.cs",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\PRN222\\Ass02\\Service\\Implementations\\NewsArticleService.cs",
+              "RelativeToolTip": "Service\\Implementations\\NewsArticleService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-05T09:21:20.3Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Index.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\PRN222\\Ass02\\PhanTruongGiangRazorPages\\Pages\\Staff\\Categories\\Index.cshtml.cs",
+              "RelativeDocumentMoniker": "PhanTruongGiangRazorPages\\Pages\\Staff\\Categories\\Index.cshtml.cs",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\PRN222\\Ass02\\PhanTruongGiangRazorPages\\Pages\\Staff\\Categories\\Index.cshtml.cs",
+              "RelativeToolTip": "PhanTruongGiangRazorPages\\Pages\\Staff\\Categories\\Index.cshtml.cs",
+              "ViewState": "AgIAAA4AAAAAAAAAAIA8wCAAAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-03T07:43:20.342Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\PRN222\\Ass02\\PhanTruongGiangRazorPages\\Pages\\Staff\\NewsArticles\\Index.cshtml",
+              "RelativeDocumentMoniker": "PhanTruongGiangRazorPages\\Pages\\Staff\\NewsArticles\\Index.cshtml",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\PRN222\\Ass02\\PhanTruongGiangRazorPages\\Pages\\Staff\\NewsArticles\\Index.cshtml",
+              "RelativeToolTip": "PhanTruongGiangRazorPages\\Pages\\Staff\\NewsArticles\\Index.cshtml",
+              "ViewState": "AgIAAKwAAAAAAAAAAAAiwO8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-03T07:34:30.488Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Index.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\PRN222\\Ass02\\PhanTruongGiangRazorPages\\Pages\\Staff\\NewsArticles\\Index.cshtml.cs",
+              "RelativeDocumentMoniker": "PhanTruongGiangRazorPages\\Pages\\Staff\\NewsArticles\\Index.cshtml.cs",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\PRN222\\Ass02\\PhanTruongGiangRazorPages\\Pages\\Staff\\NewsArticles\\Index.cshtml.cs",
+              "RelativeToolTip": "PhanTruongGiangRazorPages\\Pages\\Staff\\NewsArticles\\Index.cshtml.cs",
+              "ViewState": "AgIAAIYAAAAAAAAAAAAiwLYAAABAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-03T07:30:59.403Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "NewsHub.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\PRN222\\Ass02\\PhanTruongGiangRazorPages\\Hubs\\NewsHub.cs",
+              "RelativeDocumentMoniker": "PhanTruongGiangRazorPages\\Hubs\\NewsHub.cs",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\PRN222\\Ass02\\PhanTruongGiangRazorPages\\Hubs\\NewsHub.cs",
+              "RelativeToolTip": "PhanTruongGiangRazorPages\\Hubs\\NewsHub.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAABSAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-03T07:32:40.407Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Index.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\PRN222\\Ass02\\PhanTruongGiangRazorPages\\Pages\\Admin\\Accounts\\Index.cshtml.cs",
+              "RelativeDocumentMoniker": "PhanTruongGiangRazorPages\\Pages\\Admin\\Accounts\\Index.cshtml.cs",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\PRN222\\Ass02\\PhanTruongGiangRazorPages\\Pages\\Admin\\Accounts\\Index.cshtml.cs",
+              "RelativeToolTip": "PhanTruongGiangRazorPages\\Pages\\Admin\\Accounts\\Index.cshtml.cs",
+              "ViewState": "AgIAAGQAAAAAAAAAAADgv4EAAABWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-03T07:29:45.318Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "CategoryService.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\PRN222\\Ass02\\Service\\Implementations\\CategoryService.cs",
+              "RelativeDocumentMoniker": "Service\\Implementations\\CategoryService.cs",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\PRN222\\Ass02\\Service\\Implementations\\CategoryService.cs",
+              "RelativeToolTip": "Service\\Implementations\\CategoryService.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAAwBgAAAA2AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-03T07:58:42.069Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "ICategoryService.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\PRN222\\Ass02\\Service\\Interfaces\\ICategoryService.cs",
+              "RelativeDocumentMoniker": "Service\\Interfaces\\ICategoryService.cs",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\PRN222\\Ass02\\Service\\Interfaces\\ICategoryService.cs",
+              "RelativeToolTip": "Service\\Interfaces\\ICategoryService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-03T07:59:01.323Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "ICategoryRepository.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\PRN222\\Ass02\\Repository\\Interfaces\\ICategoryRepository.cs",
+              "RelativeDocumentMoniker": "Repository\\Interfaces\\ICategoryRepository.cs",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\PRN222\\Ass02\\Repository\\Interfaces\\ICategoryRepository.cs",
+              "RelativeToolTip": "Repository\\Interfaces\\ICategoryRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAuwAsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-03T08:00:02.573Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "Category.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\PRN222\\Ass02\\BusinessObjects\\Models\\Category.cs",
+              "RelativeDocumentMoniker": "BusinessObjects\\Models\\Category.cs",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\PRN222\\Ass02\\BusinessObjects\\Models\\Category.cs",
+              "RelativeToolTip": "BusinessObjects\\Models\\Category.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-03T07:49:05.355Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\PRN222\\Ass02\\PhanTruongGiangRazorPages\\Pages\\Staff\\Categories\\Index.cshtml",
+              "RelativeDocumentMoniker": "PhanTruongGiangRazorPages\\Pages\\Staff\\Categories\\Index.cshtml",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\PRN222\\Ass02\\PhanTruongGiangRazorPages\\Pages\\Staff\\Categories\\Index.cshtml",
+              "RelativeToolTip": "PhanTruongGiangRazorPages\\Pages\\Staff\\Categories\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-03T07:49:48.439Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "categoryHub.js",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\PRN222\\Ass02\\PhanTruongGiangRazorPages\\wwwroot\\js\\categoryHub.js",
+              "RelativeDocumentMoniker": "PhanTruongGiangRazorPages\\wwwroot\\js\\categoryHub.js",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\PRN222\\Ass02\\PhanTruongGiangRazorPages\\wwwroot\\js\\categoryHub.js",
+              "RelativeToolTip": "PhanTruongGiangRazorPages\\wwwroot\\js\\categoryHub.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2025-11-03T07:38:57.185Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\PRN222\\Ass02\\PhanTruongGiangRazorPages\\Pages\\Admin\\Accounts\\Index.cshtml",
+              "RelativeDocumentMoniker": "PhanTruongGiangRazorPages\\Pages\\Admin\\Accounts\\Index.cshtml",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\PRN222\\Ass02\\PhanTruongGiangRazorPages\\Pages\\Admin\\Accounts\\Index.cshtml",
+              "RelativeToolTip": "PhanTruongGiangRazorPages\\Pages\\Admin\\Accounts\\Index.cshtml",
+              "ViewState": "AgIAAJYAAAAAAAAAAAAAALoAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-03T07:34:53.092Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "newsHub.js",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\PRN222\\Ass02\\PhanTruongGiangRazorPages\\wwwroot\\js\\newsHub.js",
+              "RelativeDocumentMoniker": "PhanTruongGiangRazorPages\\wwwroot\\js\\newsHub.js",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\PRN222\\Ass02\\PhanTruongGiangRazorPages\\wwwroot\\js\\newsHub.js",
+              "RelativeToolTip": "PhanTruongGiangRazorPages\\wwwroot\\js\\newsHub.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2025-11-03T07:32:49.541Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "accountHub.js",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\PRN222\\Ass02\\PhanTruongGiangRazorPages\\wwwroot\\js\\accountHub.js",
+              "RelativeDocumentMoniker": "PhanTruongGiangRazorPages\\wwwroot\\js\\accountHub.js",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\PRN222\\Ass02\\PhanTruongGiangRazorPages\\wwwroot\\js\\accountHub.js",
+              "RelativeToolTip": "PhanTruongGiangRazorPages\\wwwroot\\js\\accountHub.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2025-11-03T07:38:58.128Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

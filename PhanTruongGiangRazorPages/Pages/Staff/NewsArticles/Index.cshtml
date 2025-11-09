@@ -1,0 +1,239 @@
+﻿@page
+@model StudentNameRazorPages.Pages.Staff.NewsArticles.IndexModel
+@{
+    ViewData["Title"] = "Manage News Articles";
+}
+
+<h1>Manage News Articles</h1>
+
+@if (!string.IsNullOrEmpty(Model.StatusMessage))
+{
+    <div class="alert alert-info alert-dismissible fade show" role="alert">
+        @Model.StatusMessage
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <form method="post" asp-page-handler="Search" class="d-flex">
+        <input type="text" class="form-control me-2" placeholder="Search by title, headline, content..." asp-for="SearchTerm" />
+        <button type="submit" class="btn btn-outline-primary">Search</button>
+    </form>
+    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createNewsArticleModal">
+        Create New News Article
+    </button>
+</div>
+
+<table class="table table-striped table-hover" id="newsArticlesTable">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Headline</th>
+            <th>Category</th>
+            <th>Status</th>
+            <th>Created By</th>
+            <th>Created Date</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.NewsArticles)
+        {
+            <tr id="news-row-@item.NewsArticleID">
+                <td>@item.NewsArticleID</td>
+                <td>@item.NewsTitle</td>
+                <td>@item.Headline</td>
+                <td>@item.Category?.CategoryName</td>
+                <td>@(item.NewsStatus == true ? "Active" : "Inactive")</td>
+                <td>@item.CreatedBy?.AccountName</td>
+                <td>@item.CreatedDate?.ToString("dd/MM/yyyy HH:mm")</td>
+                <td>
+                    <button type="button" class="btn btn-warning btn-sm" data-bs-toggle="modal" data-bs-target="#editNewsArticleModal"
+                            data-id="@item.NewsArticleID" data-title="@item.NewsTitle" data-headline="@item.Headline"
+                            data-content="@item.NewsContent" data-source="@item.NewsSource" data-categoryid="@item.CategoryID"
+                            data-status="@(item.NewsStatus == true ? "true" : "false")"
+                            data-tags="@(string.Join(",", item.NewsTags.Select(nt => nt.TagID)))">
+                        Edit
+                    </button>
+                    <button type="button" class="btn btn-danger btn-sm" onclick="confirmDeleteNewsArticle('@item.NewsArticleID')">
+                        Delete
+                    </button>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<!-- Create News Article Modal -->
+<div class="modal fade" id="createNewsArticleModal" tabindex="-1" aria-labelledby="createNewsArticleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <form method="post" asp-page-handler="Create">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="createNewsArticleModalLabel">Create New News Article</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    @* Removed News Article ID input field *@
+                    <div class="form-group mb-3">
+                        <label for="NewsArticle_NewsTitle">News Title</label>
+                        <input type="text" class="form-control" id="NewsArticle_NewsTitle" asp-for="NewsArticle.NewsTitle" maxlength="400" />
+                    </div>
+                    <div class="form-group mb-3">
+                        <label for="NewsArticle_Headline">Headline</label>
+                        <input type="text" class="form-control" id="NewsArticle_Headline" asp-for="NewsArticle.Headline" required maxlength="150" />
+                    </div>
+                    <div class="form-group mb-3">
+                        <label for="NewsArticle_NewsContent">News Content</label>
+                        <textarea class="form-control" id="NewsArticle_NewsContent" asp-for="NewsArticle.NewsContent" rows="5" maxlength="4000"></textarea>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label for="NewsArticle_NewsSource">News Source</label>
+                        <input type="text" class="form-control" id="NewsArticle_NewsSource" asp-for="NewsArticle.NewsSource" maxlength="400" />
+                    </div>
+                    <div class="form-group mb-3">
+                        <label for="NewsArticle_CategoryID">Category</label>
+                        <select class="form-control" id="NewsArticle_CategoryID" asp-for="NewsArticle.CategoryID" required>
+                            <option value="">-- Select Category --</option>
+                            @foreach (var cat in Model.Categories)
+                            {
+                                <option value="@cat.CategoryID">@cat.CategoryName</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label for="SelectedTagIds">Tags</label>
+                        <select class="form-control" id="SelectedTagIds" asp-for="SelectedTagIds" multiple>
+                            @foreach (var tag in Model.Tags)
+                            {
+                                <option value="@tag.TagID">@tag.TagName</option>
+                            }
+                        </select>
+                        <small class="form-text text-muted">Hold Ctrl (Windows) or Command (Mac) to select multiple tags.</small>
+                    </div>
+                    <div class="form-check mb-3">
+                        <input type="checkbox" class="form-check-input" id="NewsArticle_NewsStatus" asp-for="NewsArticle.NewsStatus" value="true" checked />
+                        <label class="form-check-label" for="NewsArticle_NewsStatus">Is Active</label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary">Create</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Edit News Article Modal -->
+<div class="modal fade" id="editNewsArticleModal" tabindex="-1" aria-labelledby="editNewsArticleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <form method="post" asp-page-handler="Edit">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="editNewsArticleModalLabel">Edit News Article</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="editNewsArticleId" asp-for="NewsArticle.NewsArticleID" />
+                    <div class="form-group mb-3">
+                        <label for="editNewsTitle">News Title</label>
+                        <input type="text" class="form-control" id="editNewsTitle" asp-for="NewsArticle.NewsTitle" maxlength="400" />
+                    </div>
+                    <div class="form-group mb-3">
+                        <label for="editHeadline">Headline</label>
+                        <input type="text" class="form-control" id="editHeadline" asp-for="NewsArticle.Headline" required maxlength="150" />
+                    </div>
+                    <div class="form-group mb-3">
+                        <label for="editNewsContent">News Content</label>
+                        <textarea class="form-control" id="editNewsContent" asp-for="NewsArticle.NewsContent" rows="5" maxlength="4000"></textarea>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label for="editNewsSource">News Source</label>
+                        <input type="text" class="form-control" id="editNewsSource" asp-for="NewsArticle.NewsSource" maxlength="400" />
+                    </div>
+                    <div class="form-group mb-3">
+                        <label for="editCategoryID">Category</label>
+                        <select class="form-control" id="editCategoryID" asp-for="NewsArticle.CategoryID" required>
+                            <option value="">-- Select Category --</option>
+                            @foreach (var cat in Model.Categories)
+                            {
+                                <option value="@cat.CategoryID">@cat.CategoryName</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label for="editTags">Tags</label>
+                        <select class="form-control" id="editTags" asp-for="SelectedTagIds" multiple>
+                            @foreach (var tag in Model.Tags)
+                            {
+                                <option value="@tag.TagID">@tag.TagName</option>
+                            }
+                        </select>
+                        <small class="form-text text-muted">Hold Ctrl (Windows) or Command (Mac) to select multiple tags.</small>
+                    </div>
+                    <div class="form-check mb-3">
+                        <input type="checkbox" class="form-check-input" id="editNewsStatus" asp-for="NewsArticle.NewsStatus" value="true" />
+                        <label class="form-check-label" for="editNewsStatus">Is Active</label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+
+    <script>
+        // ✅ Modal - giữ lại
+        $('#editNewsArticleModal').on('show.bs.modal', function (event) {
+            const button = $(event.relatedTarget);
+            const modal = $(this);
+
+            modal.find('#editNewsArticleId').val(button.data('id'));
+            modal.find('#editNewsTitle').val(button.data('title'));
+            modal.find('#editHeadline').val(button.data('headline'));
+            modal.find('#editNewsContent').val(button.data('content'));
+            modal.find('#editNewsSource').val(button.data('source'));
+            modal.find('#editCategoryID').val(button.data('categoryid'));
+            modal.find('#editNewsStatus').prop('checked', button.data('status') === 'true');
+
+            // Select tags (coerce to string to handle single-tag numeric value)
+            modal.find('#editTags option').prop('selected', false);
+            const rawTags = button.data('tags');
+            const tags = (typeof rawTags === 'string') ? rawTags : (rawTags != null ? String(rawTags) : '');
+            if (tags && tags.length > 0) {
+                tags.split(',').map(Number).forEach(tagId => {
+                    modal.find('#editTags option[value="' + tagId + '"]').prop('selected', true);
+                });
+            }
+        });
+
+        // ✅ Confirm Delete - giữ lại
+        function confirmDeleteNewsArticle(id) {
+            if (confirm("Are you sure you want to delete this news article? This action cannot be undone.")) {
+                $.ajax({
+                    url: '?handler=Delete&id=' + id,
+                    type: 'POST',
+                    headers: {
+                        RequestVerificationToken: $('input[name="__RequestVerificationToken"]').val()
+                    },
+                    success: function () {
+                        // UI will be handled by SignalR
+                    },
+                    error: function (xhr) {
+                        alert("Error deleting news article: " + xhr.responseText);
+                    }
+                });
+            }
+        }
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/7.0.5/signalr.min.js"></script>
+    <script src="~/js/newsHub.js"></script>
+}
+

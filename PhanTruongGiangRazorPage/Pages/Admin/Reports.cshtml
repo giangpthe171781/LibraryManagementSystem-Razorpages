@@ -1,0 +1,270 @@
+﻿@page
+@model PhanTruongGiangRazorPages.Pages.Admin.ReportsModel
+@{
+    ViewData["Title"] = "Reports & Statistics";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Reports & Statistics</h2>
+    <a asp-page-handler="Export" class="btn btn-success">
+        <i class="fas fa-download"></i> Export CSV
+    </a>
+</div>
+
+<!-- Date Range Filter -->
+<div class="card mb-4">
+    <div class="card-body">
+        <form method="post" class="row g-3">
+            <div class="col-md-4">
+                <label asp-for="StartDate" class="form-label">Start Date:</label>
+                <input asp-for="StartDate" class="form-control" type="date" />
+            </div>
+            <div class="col-md-4">
+                <label asp-for="EndDate" class="form-label">End Date:</label>
+                <input asp-for="EndDate" class="form-control" type="date" />
+            </div>
+            <div class="col-md-4 d-flex align-items-end">
+                <button type="submit" class="btn btn-primary">Filter</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Summary Cards -->
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card bg-primary text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h4>@Model.TotalNews</h4>
+                        <p class="mb-0">Total News</p>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="fas fa-newspaper fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-success text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h4>@Model.ActiveNews</h4>
+                        <p class="mb-0">Active News</p>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="fas fa-check-circle fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-warning text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h4>@Model.InactiveNews</h4>
+                        <p class="mb-0">Inactive News</p>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="fas fa-pause-circle fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-info text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h4>@Model.TotalCategories</h4>
+                        <p class="mb-0">Categories</p>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="fas fa-tags fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Statistics Chart -->
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h5>News by Category</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="categoryChart" width="400" height="200"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5>Status Distribution</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="statusChart" width="200" height="200"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Statistics Table -->
+<div class="card mt-4">
+    <div class="card-header">
+        <h5><i class="fas fa-chart-bar"></i> News Statistics Report</h5>
+        <small class="text-muted">From @Model.StartDate.ToString("MMM dd, yyyy") to @Model.EndDate.ToString("MMM dd, yyyy")</small>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-striped table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Category Name</th>
+                        <th class="text-center">Active Articles</th>
+                        <th class="text-center">Inactive Articles</th>
+                        <th class="text-center">Total Articles</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (dynamic stat in Model.NewsStatistics)
+                    {
+                        <tr>
+                            <td><strong>@stat.CategoryName</strong></td>
+                            <td class="text-center">
+                                <span class="badge bg-success">@stat.ActiveCount</span>
+                            </td>
+                            <td class="text-center">
+                                <span class="badge bg-secondary">@stat.InactiveCount</span>
+                            </td>
+                            <td class="text-center">
+                                <span class="badge bg-primary">@stat.TotalCount</span>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+                <tfoot class="table-light">
+                    <tr>
+                        <th>Total</th>
+                        <th class="text-center">@Model.ActiveNews</th>
+                        <th class="text-center">@Model.InactiveNews</th>
+                        <th class="text-center">@Model.TotalNews</th>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+
+        @if (!Model.NewsStatistics.Any())
+        {
+            <div class="text-center py-4">
+                <i class="fas fa-chart-line fa-3x text-muted mb-3"></i>
+                <h5>No Data Available</h5>
+                <p class="text-muted">No news articles found in the selected date range.</p>
+            </div>
+        }
+    </div>
+</div>
+
+<!-- Recent News -->
+<div class="card mt-4">
+    <div class="card-header">
+        <h5>Recent News Articles</h5>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Category</th>
+                        <th>Author</th>
+                        <th>Status</th>
+                        <th>Created Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var news in Model.RecentNews)
+                    {
+                        <tr>
+                            <td>@news.NewsTitle</td>
+                            <td>@news.Category?.CategoryName</td>
+                            <td>@news.CreatedBy?.AccountName</td>
+                            <td>
+                                <span class="badge bg-@(news.NewsStatus == true ? "success" : "secondary")">
+                                    @(news.NewsStatus == true ? "Active" : "Inactive")
+                                </span>
+                            </td>
+                            <td>@news.CreatedDate?.ToString("MMM dd, yyyy")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Category Chart
+        const categoryData = @Html.Raw(Json.Serialize(Model.NewsStatistics));
+        const categoryLabels = categoryData.map(item => item.categoryName || 'Unknown');
+        const categoryValues = categoryData.map(item => item.totalCount || (item.activeCount + item.inactiveCount));
+
+        const categoryCtx = document.getElementById('categoryChart').getContext('2d');
+        new Chart(categoryCtx, {
+            type: 'bar',
+            data: {
+                labels: categoryLabels,
+                datasets: [{
+                    label: 'News Count',
+                    data: categoryValues,
+                    backgroundColor: 'rgba(54, 162, 235, 0.2)',
+                    borderColor: 'rgba(54, 162, 235, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+
+        // Status Chart
+        const statusCtx = document.getElementById('statusChart').getContext('2d');
+        new Chart(statusCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Active', 'Inactive'],
+                datasets: [{
+                    data: [@Model.ActiveNews, @Model.InactiveNews],
+                    backgroundColor: [
+                        'rgba(75, 192, 192, 0.2)',
+                        'rgba(255, 99, 132, 0.2)'
+                    ],
+                    borderColor: [
+                        'rgba(75, 192, 192, 1)',
+                        'rgba(255, 99, 132, 1)'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true
+            }
+        });
+    </script>
+}

@@ -1,0 +1,81 @@
+﻿@page
+@model StudentNameRazorPages.Pages.Staff.NewsHistory.IndexModel
+@{
+    ViewData["Title"] = "My News History";
+}
+
+<h1>My News History</h1>
+
+@if (!string.IsNullOrEmpty(Model.StatusMessage))
+{
+    <div class="alert alert-info alert-dismissible fade show" role="alert">
+        @Model.StatusMessage
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+@if (Model.NewsArticles == null || !Model.NewsArticles.Any())
+{
+    <div class="alert alert-info text-center" role="alert">
+        <h4 class="alert-heading">No News Articles Found!</h4>
+        <p>You have not created any news articles yet.</p>
+    </div>
+}
+else
+{
+    <table class="table table-striped table-hover">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Title</th>
+                <th>Headline</th>
+                <th>Category</th>
+                <th>Status</th>
+                <th>Created Date</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.NewsArticles)
+            {
+                <tr>
+                    <td>@item.NewsArticleID</td>
+                    <td>@item.NewsTitle</td>
+                    <td>@item.Headline</td>
+                    <td>@item.Category?.CategoryName</td>
+                    <td>@(item.NewsStatus == true ? "Active" : "Inactive")</td>
+                    <td>@item.CreatedDate?.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>
+                        <a asp-page="/News/Details" asp-route-id="@item.NewsArticleID" class="btn btn-info btn-sm">View Details</a>
+                        @* Bạn có thể thêm nút Edit/Delete ở đây nếu muốn cho phép Staff chỉnh sửa/xóa bài viết của mình từ trang lịch sử này *@
+                        @* <a asp-page="/Staff/NewsArticles/Edit" asp-route-id="@item.NewsArticleID" class="btn btn-warning btn-sm">Edit</a>
+                <button type="button" class="btn btn-danger btn-sm" onclick="confirmDeleteNewsArticle('@item.NewsArticleID')">Delete</button> *@
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@section Scripts {
+    @* Nếu bạn muốn thêm chức năng xóa từ trang này, bạn sẽ cần thêm script tương tự như NewsArticles/Index.cshtml *@
+    @* <script>
+        function confirmDeleteNewsArticle(id) {
+            if (confirm("Are you sure you want to delete this news article? This action cannot be undone.")) {
+                $.ajax({
+                    url: '/Staff/NewsArticles?handler=Delete&id=' + id, // Sử dụng handler của NewsArticles
+                    type: 'POST',
+                    headers: {
+                        RequestVerificationToken: $('input[name="__RequestVerificationToken"]').val()
+                    },
+                    success: function (result) {
+                        location.reload();
+                    },
+                    error: function (xhr, status, error) {
+                        alert("Error deleting news article: " + xhr.responseText);
+                    }
+                });
+            }
+        }
+    </script> *@
+}

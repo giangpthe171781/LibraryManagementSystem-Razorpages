@@ -1,0 +1,54 @@
+﻿@page
+@model StudentNameRazorPages.Pages.Admin.Reports.NewsArticleReportModel
+@{
+    ViewData["Title"] = "News Article Report";
+}
+
+<h1>News Article Report</h1>
+
+<form method="post" asp-page-handler="GenerateReport" class="mb-4">
+    <div class="row g-3 align-items-end">
+        <div class="col-md-4">
+            <label for="StartDate" class="form-label">Start Date</label>
+            <input type="date" class="form-control" id="StartDate" asp-for="StartDate" />
+        </div>
+        <div class="col-md-4">
+            <label for="EndDate" class="form-label">End Date</label>
+            <input type="date" class="form-control" id="EndDate" asp-for="EndDate" />
+        </div>
+        <div class="col-md-4">
+            <button type="submit" class="btn btn-primary">Generate Report</button>
+        </div>
+    </div>
+</form>
+
+@if (Model.ReportData == null || !Model.ReportData.Any())
+{
+    <div class="alert alert-info text-center" role="alert">
+        No report data available for the selected period.
+    </div>
+}
+else
+{
+    <table class="table table-striped table-hover">
+        <thead>
+            <tr>
+                <th>Category Name</th>
+                <th>Active Articles</th>
+                <th>Inactive Articles</th>
+                <th>Total Articles</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.ReportData)
+            {
+                <tr>
+                    <td>@item.CategoryName</td>
+                    <td>@item.ActiveArticlesCount</td>
+                    <td>@item.InactiveArticlesCount</td>
+                    <td>@item.TotalArticlesCount</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

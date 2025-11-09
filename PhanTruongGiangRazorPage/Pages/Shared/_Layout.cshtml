@@ -1,0 +1,206 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - FU News Management System</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/PhanTruongGiangRazorPages.styles.css" asp-append-version="true" /> <!-- Updated CSS reference -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+            <div class="container">
+                <a class="navbar-brand" asp-area="" asp-page="/Index">FU News Management</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-page="/Index">
+                                <i class="fas fa-home"></i> Public News
+                            </a>
+                        </li>
+                        @if (Context.Session.GetString("UserRole") != null)
+                        {
+                            @if (Context.Session.GetString("UserRole") == "Admin")
+                            {
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link dropdown-toggle text-dark" href="#" role="button" data-bs-toggle="dropdown">
+                                        <i class="fas fa-user-shield"></i> Admin
+                                    </a>
+                                    <ul class="dropdown-menu">
+                                        <li>
+                                            <a class="dropdown-item" asp-page="/Admin/Accounts">
+                                                <i class="fas fa-users"></i> Manage Accounts
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a class="dropdown-item" asp-page="/Admin/Reports">
+                                                <i class="fas fa-chart-bar"></i> Statistics Reports
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </li>
+                            }
+                            @if (Context.Session.GetString("UserRole") == "Staff")
+                            {
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link dropdown-toggle text-dark" href="#" role="button" data-bs-toggle="dropdown">
+                                        <i class="fas fa-user-edit"></i> Staff
+                                    </a>
+                                    <ul class="dropdown-menu">
+                                        <li>
+                                            <a class="dropdown-item" asp-page="/Staff/Categories">
+                                                <i class="fas fa-tags"></i> Manage Categories
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a class="dropdown-item" asp-page="/Staff/NewsArticles">
+                                                <i class="fas fa-newspaper"></i> Manage News
+                                            </a>
+                                        </li>
+                                        <li><hr class="dropdown-divider"></li>
+                                        <li>
+                                            <a class="dropdown-item" asp-page="/Staff/MyNews">
+                                                <i class="fas fa-history"></i> My Articles
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a class="dropdown-item" asp-page="/Staff/Profile">
+                                                <i class="fas fa-user-cog"></i> My Profile
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </li>
+                            }
+                        }
+                    </ul>
+                    <ul class="navbar-nav">
+                        @if (Context.Session.GetString("UserEmail") != null)
+                        {
+                            <li class="nav-item">
+                                <span class="navbar-text me-3">
+                                    <i class="fas fa-user"></i> @Context.Session.GetString("UserName")
+                                    <small class="text-muted">(@Context.Session.GetString("UserRole"))</small>
+                                </span>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="" asp-page="/Logout">
+                                    <i class="fas fa-sign-out-alt"></i> Logout
+                                </a>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="" asp-page="/Login">
+                                    <i class="fas fa-sign-in-alt"></i> Member Login
+                                </a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Real-time notifications -->
+    <div id="notification-container" style="position: fixed; top: 70px; right: 20px; z-index: 1050;"></div>
+
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            &copy; 2024 - FU News Management System - 4-Layer Architecture
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/lib/microsoft/signalr/dist/browser/signalr.js"></script>
+
+    <!-- SignalR Connection -->
+    <script>
+        const connection = new signalR.HubConnectionBuilder()
+            .withUrl("/newsHub")
+            .build();
+
+        connection.start().then(function () {
+            console.log("SignalR Connected");
+        }).catch(function (err) {
+            console.error(err.toString());
+        });
+
+        // Listen for news updates
+        connection.on("NewsCreated", function (message) {
+            showNotification(message, "success");
+        });
+
+        connection.on("NewsUpdated", function (message) {
+            showNotification(message, "info");
+        });
+
+        connection.on("NewsDeleted", function (message) {
+            showNotification(message, "warning");
+        });
+
+        // Listen for category updates
+        connection.on("CategoryCreated", function (message) {
+            showNotification(message, "success");
+        });
+
+        connection.on("CategoryUpdated", function (message) {
+            showNotification(message, "info");
+        });
+
+        connection.on("CategoryDeleted", function (message) {
+            showNotification(message, "warning");
+        });
+
+        // Listen for account updates
+        connection.on("AccountCreated", function (message) {
+            showNotification(message, "success");
+        });
+
+        connection.on("AccountUpdated", function (message) {
+            showNotification(message, "info");
+        });
+
+        connection.on("AccountDeleted", function (message) {
+            showNotification(message, "warning");
+        });
+
+        function showNotification(message, type) {
+            const alertClass = `alert-${type}`;
+            const notification = `
+                        <div class="alert ${alertClass} alert-dismissible fade show" role="alert">
+                            ${message}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    `;
+
+            document.getElementById('notification-container').innerHTML = notification;
+
+            // Auto-hide after 5 seconds
+            setTimeout(() => {
+                const alert = document.querySelector('#notification-container .alert');
+                if (alert) {
+                    alert.remove();
+                }
+            }, 5000);
+        }
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

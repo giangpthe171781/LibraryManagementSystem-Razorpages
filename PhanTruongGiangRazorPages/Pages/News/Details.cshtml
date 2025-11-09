@@ -1,0 +1,63 @@
+﻿@page "{id?}"
+@model StudentNameRazorPages.Pages.News.DetailsModel
+@{
+    ViewData["Title"] = "News Article Details";
+}
+
+@if (Model.NewsArticle == null)
+{
+    <div class="alert alert-warning text-center" role="alert">
+        <h4 class="alert-heading">Article Not Found!</h4>
+        <p>The news article you are looking for does not exist or is currently inactive.</p>
+        <hr>
+        <p class="mb-0">Please check the URL or return to the <a asp-page="/Index" class="alert-link">home page</a>.</p>
+    </div>
+}
+else
+{
+    <div class="container mt-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h1 class="card-title text-primary">@Model.NewsArticle.NewsTitle</h1>
+                <h2 class="card-subtitle mb-3 text-muted">@Model.NewsArticle.Headline</h2>
+
+                <p class="card-text">
+                    <small class="text-muted">
+                        Created: @Model.NewsArticle.CreatedDate?.ToString("dd/MM/yyyy HH:mm") by @Model.NewsArticle.CreatedBy?.AccountName
+                        @if (Model.NewsArticle.Category != null)
+                        {
+                            <span> | Category: @Model.NewsArticle.Category.CategoryName</span>
+                        }
+                        @if (!string.IsNullOrEmpty(Model.NewsArticle.NewsSource))
+                        {
+                            <span> | Source: @Model.NewsArticle.NewsSource</span>
+                        }
+                    </small>
+                </p>
+                <hr />
+                <div class="news-content mb-4">
+                    <p>@Html.Raw(Model.NewsArticle.NewsContent?.Replace("\n", "<br/>"))</p>
+                </div>
+
+                @if (Model.NewsArticle.NewsTags != null && Model.NewsArticle.NewsTags.Any())
+                {
+                    <div class="tags mb-3">
+                        <strong>Tags:</strong>
+                        @foreach (var newsTag in Model.NewsArticle.NewsTags)
+                        {
+                            <span class="badge bg-info text-dark me-1">@newsTag.Tag?.TagName</span>
+                        }
+                    </div>
+                }
+
+                <div class="d-flex justify-content-between align-items-center">
+                    <a asp-page="/Index" class="btn btn-outline-secondary">Back to News</a>
+                    @if (User.Identity!.IsAuthenticated && (User.IsInRole("Admin") || User.IsInRole("Staff")))
+                    {
+                        <a asp-page="/Staff/NewsArticles/Edit" asp-route-id="@Model.NewsArticle.NewsArticleID" class="btn btn-warning">Edit News</a>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+}

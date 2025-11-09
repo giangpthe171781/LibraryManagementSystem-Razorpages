@@ -1,0 +1,18 @@
+﻿@page
+@model StudentNameRazorPages.Pages.AccessDeniedModel
+@{
+    ViewData["Title"] = "Access Denied";
+}
+
+<div class="text-center">
+    <h1 class="display-4 text-danger">Access Denied</h1>
+    <p class="lead">You do not have permission to view this resource.</p>
+    <p>Please contact the administrator if you believe this is an error.</p>
+    <a asp-page="/Index" class="btn btn-primary mt-3">Go to Home</a>
+    @if (User.Identity!.IsAuthenticated)
+    {
+        <form asp-page="/Logout" method="post" class="d-inline">
+            <button type="submit" class="btn btn-outline-secondary mt-3 ms-2">Logout</button>
+        </form>
+    }
+</div>

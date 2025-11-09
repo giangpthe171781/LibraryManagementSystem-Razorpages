@@ -1,0 +1,43 @@
+﻿@page
+@model StudentNameRazorPages.Pages.Staff.Profile.IndexModel
+@{
+    ViewData["Title"] = "My Profile";
+}
+
+<h1>My Profile</h1>
+
+@if (!string.IsNullOrEmpty(Model.StatusMessage))
+{
+    <div class="alert alert-info alert-dismissible fade show" role="alert">
+        @Model.StatusMessage
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <form method="post">
+            <input type="hidden" asp-for="Account.AccountID" />
+            <div class="form-group mb-3">
+                <label asp-for="Account.AccountName" class="form-label">Name</label>
+                <input asp-for="Account.AccountName" class="form-control" required />
+                <span asp-validation-for="Account.AccountName" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="Account.AccountEmail" class="form-label">Email</label>
+                <input asp-for="Account.AccountEmail" class="form-control" required />
+                <span asp-validation-for="Account.AccountEmail" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="Account.AccountPassword" class="form-label">Password (leave blank to keep current)</label>
+                <input type="password" asp-for="Account.AccountPassword" class="form-control" />
+                <span asp-validation-for="Account.AccountPassword" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label class="form-label">Role</label>
+                <input type="text" class="form-control" value="@(User.IsInRole("Admin") ? "Admin" : User.IsInRole("Staff") ? "Staff" : User.IsInRole("Lecturer") ? "Lecturer" : "Unknown")" readonly />
+            </div>
+            <button type="submit" class="btn btn-primary">Update Profile</button>
+        </form>
+    </div>
+</div>

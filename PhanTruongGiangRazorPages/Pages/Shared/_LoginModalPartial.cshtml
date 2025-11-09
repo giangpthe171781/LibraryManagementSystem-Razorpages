@@ -1,0 +1,50 @@
+﻿@using StudentNameRazorPages.Pages
+@model LoginModel
+
+<!-- Login Modal -->
+<div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form method="post" asp-page="/Login">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="loginModalLabel">Login to FUNewsManagementSystem</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    @if (!string.IsNullOrEmpty(TempData["ErrorMessage"] as string))
+                    {
+                        <div class="alert alert-danger" role="alert">
+                            @TempData["ErrorMessage"]
+                        </div>
+                    }
+                    <div class="form-group mb-3">
+                        <label for="Email">Email address</label>
+                        <input type="email" class="form-control" id="Email" name="Email" placeholder="Enter email" required>
+                    </div>
+                    <div class="form-group mb-4">
+                        <label for="Password">Password</label>
+                        <input type="password" class="form-control" id="Password" name="Password" placeholder="Password" required>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary">Login</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // This script block is for the _LoginModalPartial.cshtml
+        // It ensures that if there's an error message from a failed login attempt,
+        // the modal will automatically show up when the page reloads.
+        $(document).ready(function () {
+            if ('@TempData["ErrorMessage"]' !== '') {
+                var loginModal = new bootstrap.Modal(document.getElementById('loginModal'));
+                loginModal.show();
+            }
+        });
+    </script>
+}
